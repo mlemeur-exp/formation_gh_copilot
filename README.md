@@ -73,3 +73,9 @@ Les erreurs métier sont renvoyées au format ProblemDetails, avec un message en
 - Travaillez sur une branche à votre nom ou à celui de votre binôme : `atelier/<prenom>`.
 - Ne poussez pas sur `main`.
 - Relisez toujours ce que Copilot propose avant de l'accepter.
+
+### Tableau Atelier Copilot
+
+L'extension de projet `.github/extensions/atelier-copilot` fournit un canvas Kanban dans Copilot App. Ouvrez « Atelier Copilot » pour créer et déplacer des cartes ; une liste de déplacement permet aussi de les changer de colonne sans glisser-déposer. La limite de deux cartes « En cours » est indicative : un avertissement apparaît si elle est dépassée. Seule la personne qui relit valide le passage en « Terminé ». L'agent utilise les actions du canvas et renseigne un résumé et les fichiers modifiés lors du passage en « À relire ».
+
+Le tableau est conservé dans `docs/atelier-copilot-kanban.json` : partagez ses modifications par Git et résolvez les éventuels conflits comme pour tout fichier versionné. Deux worktrees ne sont pas synchronisés automatiquement. Ne saisissez **aucune donnée personnelle** dans les cartes, leurs critères, les résumés ou les liens : le rappel ne constitue pas un détecteur automatique de données personnelles. Après un arrêt brutal, si un fichier `docs/atelier-copilot-kanban.json.lock` subsiste et qu'aucune modification n'est en cours, supprimez-le avant de réessayer.

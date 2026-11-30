@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Copilot</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">TABLEAU DU BINÔME</p>
+        <h1>Atelier Copilot</h1>
+      </div>
+      <button id="new-card" class="primary" type="button"><span aria-hidden="true">＋</span> Nouvelle carte</button>
+    </header>
+    <div class="toolbar">
+      <div class="current-view"><span aria-hidden="true">▥</span> Tableau</div>
+      <div class="filter-label"><span aria-hidden="true">☰</span> Filtrer
+        <button id="filter" class="dropdown-trigger" type="button" aria-label="Filtrer par colonne : toutes les colonnes" aria-haspopup="menu" aria-expanded="false">
+          <span class="dropdown-value">Toutes les colonnes</span><span class="chevron" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <p class="privacy">Ne saisissez aucune donnée personnelle dans les cartes.</p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <p id="warning" class="warning" role="status" hidden></p>
+    <div class="board-scroll" tabindex="0" role="region" aria-label="Tableau Kanban, défilement horizontal">
+      <div id="board" aria-live="polite"></div>
+    </div>
+  </main>
+  <dialog id="editor">
+    <form id="card-form">
+      <h2 id="editor-title">Nouvelle carte</h2>
+      <p class="privacy">Aucune donnée personnelle, y compris dans les critères et les liens.</p>
+      <label>Titre <input name="title" maxlength="4000" required></label>
+      <label>Description <textarea name="description" rows="3" maxlength="4000"></textarea></label>
+      <label>Critères d'acceptation <span class="hint">Un critère par ligne</span><textarea name="criteria" rows="4"></textarea></label>
+      <label>Branche Git <input name="branch" maxlength="4000"></label>
+      <label>Lien de la pull request <input name="pr" type="url" maxlength="4000" placeholder="https://..."></label>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div class="actions"><button type="button" id="cancel">Annuler</button><button type="submit" class="primary">Enregistrer</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

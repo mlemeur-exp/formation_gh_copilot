@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "atelier-3-a",
+      "title": "Filtrer et paginer la liste des devis",
+      "description": "Ajouter les paramètres facultatifs statut, page (1 par défaut) et taille (20 par défaut, 100 au maximum) à GET /api/devis. Une valeur invalide renvoie une erreur 400 avec un message en français.",
+      "criteria": [
+        {
+          "text": "Les tests couvrent le filtre, la pagination et les valeurs invalides.",
+          "checked": false
+        },
+        {
+          "text": "Le front continue de fonctionner sans modification.",
+          "checked": false
+        }
+      ],
+      "branch": "",
+      "pr": "",
+      "column": "À faire",
+      "summary": "",
+      "files": []
+    },
+    {
+      "id": "atelier-3-b",
+      "title": "Modifier la quantité d'une ligne",
+      "description": "Ajouter PUT /api/devis/{id}/lignes/{idLigne} avec une quantité de 1 à 99. Seul un brouillon est modifiable (R8).",
+      "criteria": [
+        {
+          "text": "Les tests couvrent le cas nominal, le devis non modifiable, la ligne introuvable et la quantité invalide.",
+          "checked": false
+        },
+        {
+          "text": "La page de détail permet de changer la quantité.",
+          "checked": false
+        }
+      ],
+      "branch": "",
+      "pr": "",
+      "column": "À faire",
+      "summary": "",
+      "files": []
+    },
+    {
+      "id": "atelier-3-c",
+      "title": "Historique des statuts",
+      "description": "Enregistrer chaque changement de statut avec sa date et le renvoyer dans le détail du devis, sans donnée personnelle (R12).",
+      "criteria": [
+        {
+          "text": "Les tests couvrent le cycle complet.",
+          "checked": false
+        },
+        {
+          "text": "La page de détail affiche l'historique.",
+          "checked": false
+        }
+      ],
+      "branch": "",
+      "pr": "",
+      "column": "À faire",
+      "summary": "",
+      "files": []
+    }
+  ]
+}
