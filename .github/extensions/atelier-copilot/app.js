@@ -147,10 +147,15 @@ function renderCard(card) {
     node.draggable = true;
     node.addEventListener("dragstart", (event) => {
         dragged = card.id;
+        node.classList.add("is-dragging");
         event.dataTransfer.effectAllowed = "move";
         event.dataTransfer.setData("text/plain", card.id);
     });
-    node.addEventListener("dragend", () => { dragged = null; document.querySelectorAll(".drag-over").forEach((item) => item.classList.remove("drag-over")); });
+    node.addEventListener("dragend", () => {
+        dragged = null;
+        node.classList.remove("is-dragging");
+        document.querySelectorAll(".drag-over").forEach((item) => item.classList.remove("drag-over"));
+    });
     const top = element("div", "card-top");
     top.append(element("span", "status", card.column));
     const modify = element("button", "icon-button", "⋯");
@@ -234,11 +239,20 @@ function render() {
         heading.append(label);
         section.append(heading);
         const zone = element("div", "drop-zone");
-        zone.addEventListener("dragover", (event) => { if (dragged) { event.preventDefault(); zone.classList.add("drag-over"); } });
-        zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
-        zone.addEventListener("drop", (event) => {
+        section.addEventListener("dragover", (event) => {
+            if (!dragged) return;
             event.preventDefault();
-            zone.classList.remove("drag-over");
+            document.querySelectorAll(".column.drag-over").forEach((item) => {
+                if (item !== section) item.classList.remove("drag-over");
+            });
+            section.classList.add("drag-over");
+        });
+        section.addEventListener("dragleave", (event) => {
+            if (!section.contains(event.relatedTarget)) section.classList.remove("drag-over");
+        });
+        section.addEventListener("drop", (event) => {
+            event.preventDefault();
+            section.classList.remove("drag-over");
             const card = board.cards.find((item) => item.id === dragged);
             if (card) safeAction("move_card", { id: dragged, column, expected: JSON.stringify(card) });
             dragged = null;

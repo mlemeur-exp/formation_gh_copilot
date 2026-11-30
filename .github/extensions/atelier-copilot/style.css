@@ -98,7 +98,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 }
 .warning, .error { color: var(--true-color-red, #cf222e); margin: 10px 0; }
 .drop-zone { min-height: 110px; height: calc(100% - 34px); border-radius: 9px; }
-.drop-zone.drag-over { outline: 2px dashed var(--color-focus-outline, #0969da); outline-offset: 3px; }
+.column.drag-over {
+  box-shadow: inset 0 0 0 2px var(--color-focus-outline, #0969da);
+  background: color-mix(in srgb, var(--true-color-blue, #0969da) 7%, var(--background-color-default, #fff));
+}
 .empty { color: var(--text-color-muted, #57606a); font-size: 12px; padding: 12px 5px; }
 .card {
   --accent: #a65b00;
@@ -108,6 +111,11 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 }
 .card[draggable="true"] { cursor: grab; }
 .card:active { cursor: grabbing; }
+.card.is-dragging {
+  opacity: .65;
+  border-color: var(--color-focus-outline, #0969da);
+  box-shadow: 0 0 0 2px var(--color-focus-outline, #0969da), 0 6px 16px rgb(0 0 0 / 12%);
+}
 .card h3 { margin-top: 10px; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
 .status {
   color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--background-color-default, #fff));
@@ -161,6 +169,7 @@ form .privacy { margin: 0; }
 [data-color-mode="dark"] .option-dot[data-column="2"] { background: #bc8cff; }
 [data-color-mode="dark"] .option-dot[data-column="3"] { background: #56d68d; }
 @media (forced-colors: active) {
+  .column.drag-over, .card.is-dragging { outline: 2px solid Highlight; outline-offset: -2px; }
   .criteria input[type="checkbox"] { appearance: auto; }
   .criteria input[type="checkbox"]::after { content: none; }
 }
