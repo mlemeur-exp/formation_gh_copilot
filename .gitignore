@@ -1,0 +1,18 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Node
+node_modules/
+dist/
+*.local
+
+# Divers
+.DS_Store
+Thumbs.db
+
+# Fichiers déposés par Claude (corrigés du formateur, captures) : à ne jamais committer
+Claude outputs/

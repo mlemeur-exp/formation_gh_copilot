@@ -1,0 +1,295 @@
+/*
+  Identité visuelle : pierre, papier et cyprès.
+  Le fond évoque la pierre, les devis sont posés dessus comme des feuilles de papier,
+  le vert cyprès porte les actions et le violet glycine les devis en attente de réponse.
+*/
+:root {
+  --pierre: #e9ecea;
+  --pierre-fonce: #d5dbd8;
+  --papier: #ffffff;
+  --encre: #1c2422;
+  --ardoise: #5a6764;
+  --cypres: #1f4a3d;
+  --cypres-fonce: #163a30;
+  --cypres-clair: #dfeae5;
+  --glycine: #5f4f8c;
+  --glycine-clair: #e9e5f3;
+  --brique: #a23b2d;
+  --brique-clair: #f6e4e0;
+
+  --police-texte: 'Hanken Grotesk Variable', system-ui, 'Segoe UI', sans-serif;
+  --police-titre: 'Source Serif 4 Variable', Georgia, serif;
+
+  --rayon: 4px;
+  --ombre-feuille: 0 1px 0 var(--pierre-fonce), 0 12px 28px -18px rgb(28 36 34 / 0.45);
+
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--encre);
+  background: var(--pierre);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--cypres);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--glycine);
+  outline-offset: 2px;
+}
+
+h1,
+h2 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0;
+}
+
+/* Feuille : la surface de papier sur laquelle un devis ou un formulaire est posé. */
+.feuille {
+  background: var(--papier);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-feuille);
+}
+
+.feuille-section {
+  padding: 1.5rem 1.75rem;
+}
+
+.feuille-section + .feuille-section {
+  border-top: 1px solid var(--pierre);
+}
+
+/* En-tête de page : titre à gauche, actions à droite. */
+.entete-page {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.fil {
+  font-size: 0.9rem;
+  color: var(--ardoise);
+  margin-bottom: 0.5rem;
+}
+
+/* Tableaux */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+th {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ardoise);
+  border-bottom: 1px solid var(--encre);
+}
+
+td {
+  border-bottom: 1px solid var(--pierre);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 0;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+.nombre {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.montant {
+  font-family: var(--police-titre);
+  font-variant-numeric: tabular-nums;
+}
+
+.discret {
+  color: var(--ardoise);
+}
+
+/* Boutons */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--cypres);
+  border-radius: var(--rayon);
+  background: var(--cypres);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.bouton:hover {
+  background: var(--cypres-fonce);
+}
+
+.bouton.secondaire {
+  background: transparent;
+  color: var(--cypres);
+}
+
+.bouton.secondaire:hover {
+  background: var(--cypres-clair);
+}
+
+.bouton.discret {
+  padding: 0.25rem 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ardoise);
+  font-weight: 400;
+}
+
+.bouton.discret:hover {
+  background: var(--brique-clair);
+  color: var(--brique);
+}
+
+.bouton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Statuts */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--police-texte);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  background: var(--pierre);
+  color: var(--ardoise);
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge.envoye {
+  background: var(--glycine-clair);
+  color: var(--glycine);
+}
+
+.badge.accepte {
+  background: var(--cypres-clair);
+  color: var(--cypres);
+}
+
+.badge.refuse,
+.badge.expire {
+  background: var(--brique-clair);
+  color: var(--brique);
+}
+
+.message-erreur {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--brique);
+  border-radius: var(--rayon);
+  background: var(--brique-clair);
+  color: var(--brique);
+  margin-bottom: 1.25rem;
+}
+
+/* Formulaires */
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--pierre-fonce);
+  border-radius: var(--rayon);
+  font: inherit;
+  color: var(--encre);
+  background: var(--papier);
+}
+
+input:hover,
+select:hover {
+  border-color: var(--ardoise);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.1rem 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
