@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feuille de route vibe coding OGF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Idée de mise en page : une colonne de lecture, un rail vertical numéroté à gauche (le parcours),
+   un bandeau de progression collant en haut. Palette et polices reprises des supports Expertime pour OGF. */
+:root {
+  --bg: #F5F7FB;
+  --surface: #FDFEFF;
+  --surface-2: #E7EEFF;
+  --ink: #0B1433;
+  --text: #3A4560;
+  --muted: #6B7590;
+  --line: #DCE2EE;
+  --accent: #1F5AF0;
+  --accent-ink: #FDFEFF;
+  --warm: #FF8A1F;
+  --warm-ink: #B45309;
+  --warm-bg: #FFF3E6;
+  --done: #12805C;
+  --done-bg: #E3F5EE;
+  --code-bg: #0B1433;
+  --code-ink: #E3EAFF;
+  --code-muted: #8F9BBF;
+  --shadow: 0 1px 2px rgba(11, 20, 51, .06), 0 8px 24px rgba(11, 20, 51, .06);
+  --font: "Rubik", "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0B1433;
+    --surface: #13214F;
+    --surface-2: #1B2C63;
+    --ink: #F5F7FB;
+    --text: #C3CCE6;
+    --muted: #8F9BBF;
+    --line: #2A3A75;
+    --accent: #8FB0FF;
+    --accent-ink: #0B1433;
+    --warm: #FF8A1F;
+    --warm-ink: #FFB066;
+    --warm-bg: #2B2334;
+    --done: #5FD3A6;
+    --done-bg: #143A44;
+    --code-bg: #070D24;
+    --code-ink: #E3EAFF;
+    --code-muted: #8F9BBF;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B1433;
+  --surface: #13214F;
+  --surface-2: #1B2C63;
+  --ink: #F5F7FB;
+  --text: #C3CCE6;
+  --muted: #8F9BBF;
+  --line: #2A3A75;
+  --accent: #8FB0FF;
+  --accent-ink: #0B1433;
+  --warm: #FF8A1F;
+  --warm-ink: #FFB066;
+  --warm-bg: #2B2334;
+  --done: #5FD3A6;
+  --done-bg: #143A44;
+  --code-bg: #070D24;
+  --code-ink: #E3EAFF;
+  --code-muted: #8F9BBF;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { color: var(--ink); text-wrap: balance; line-height: 1.15; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; border-radius: 6px; }
+code {
+  font-family: var(--mono);
+  font-size: .88em;
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+/* En-tête */
+.top { padding: 40px 0 28px; display: flex; flex-direction: column; gap: 22px; }
+.eyebrow {
+  font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+}
+.top h1 { font-size: clamp(30px, 5.2vw, 46px); font-weight: 700; letter-spacing: -.01em; }
+.top .lead { max-width: 62ch; font-size: 18px; }
+
+.switch {
+  display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; align-self: flex-start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.switch button {
+  border: 0; background: transparent; border-radius: 10px; padding: 10px 18px;
+  font-weight: 500; color: var(--text); display: flex; flex-direction: column; align-items: flex-start; gap: 0; text-align: left;
+}
+.switch button small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.switch button[aria-pressed="true"] small { color: var(--accent-ink); opacity: .85; }
+
+/* Bandeau de progression */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.meter { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.meter-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.meter-top b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.meter-top span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.track { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.fill { height: 100%; width: 0; border-radius: 99px; background: var(--accent); transition: width .35s ease; }
+.fill.full { background: var(--done); }
+.clock { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.clock input {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.clock b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.ghost {
+  background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 14px; color: var(--text);
+}
+.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.ghost.danger { border-color: var(--warm); color: var(--warm-ink); }
+
+/* Sujet et règles */
+section { padding: 32px 0 0; display: flex; flex-direction: column; gap: 16px; }
+.sec-title { font-size: 22px; font-weight: 700; }
+.grid2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+  display: flex; flex-direction: column; gap: 12px; min-width: 0;
+}
+.card h3 { font-size: 18px; font-weight: 700; }
+.card.brief { border: 2px solid var(--warm); }
+.label { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--warm-ink); }
+.card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-size: 13px; padding: 4px 10px; border-radius: 99px; background: var(--surface-2); color: var(--ink); white-space: nowrap;
+}
+.rules { counter-reset: r; list-style: none; padding: 0 !important; gap: 10px !important; }
+.rules li { counter-increment: r; display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.rules li::before {
+  content: counter(r); width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--bg);
+  font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-top: 1px;
+}
+.rules b { color: var(--ink); font-weight: 500; }
+
+/* Parcours */
+.road-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.road-head p { color: var(--muted); font-size: 14px; }
+.road { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; position: relative; }
+.road::before {
+  content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: var(--line);
+}
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; position: relative; }
+.node {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; z-index: 1;
+  background: var(--surface); border: 2px solid var(--line); color: var(--ink);
+  font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 10px;
+}
+.step.current .node { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.step.done .node { border-color: var(--done); background: var(--done); color: var(--bg); }
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; min-width: 0; overflow: hidden;
+}
+.step.current .panel { border-color: var(--accent); box-shadow: var(--shadow); }
+.step.done .panel { background: var(--done-bg); border-color: transparent; }
+.head {
+  width: 100%; background: transparent; border: 0; text-align: left; padding: 16px 20px;
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center;
+}
+.head h3 { font-size: 19px; font-weight: 700; }
+.head .goal { grid-column: 1 / -1; font-size: 15px; color: var(--text); max-width: 68ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); grid-column: 1 / -1; }
+.tag { font-weight: 500; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink); }
+.tag.Ask { border-color: var(--accent); color: var(--accent); }
+.tag.Plan { border-color: var(--warm); color: var(--warm-ink); }
+.tag.Agent { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.meta .time { font-variant-numeric: tabular-nums; }
+.count { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.step.done .count { color: var(--done); }
+.chev { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; margin-bottom: 4px; }
+.head[aria-expanded="true"] .chev { transform: rotate(-135deg); margin-bottom: -4px; }
+.body { padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+.body[hidden] { display: none; }
+.tasks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.tasks label {
+  display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 8px 10px; margin: 0 -10px;
+  border-radius: 10px; cursor: pointer; color: var(--ink);
+}
+.tasks label:hover { background: var(--surface-2); }
+.tasks input {
+  appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border-radius: 7px;
+  border: 2px solid var(--muted); background: var(--surface); display: grid; place-items: center; cursor: pointer;
+}
+.tasks input::after {
+  content: ""; width: 6px; height: 11px; border-right: 2.5px solid var(--bg); border-bottom: 2.5px solid var(--bg);
+  transform: rotate(45deg) scale(0); margin-top: -3px; transition: transform .12s;
+}
+.tasks input:checked { background: var(--done); border-color: var(--done); }
+.tasks input:checked::after { transform: rotate(45deg) scale(1); }
+.tasks input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+
+.prompt { background: var(--code-bg); border-radius: 14px; overflow: hidden; }
+.prompt-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 8px 8px 16px;
+  color: var(--code-muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500;
+}
+.copy {
+  background: transparent; border: 1px solid var(--code-muted); color: var(--code-ink); border-radius: 8px; padding: 5px 12px; font-size: 13px;
+  letter-spacing: 0; text-transform: none;
+}
+.copy:hover { border-color: var(--warm); color: var(--warm); }
+.prompt pre {
+  margin: 0; padding: 4px 16px 16px; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; color: var(--code-ink);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.note { border-radius: 12px; padding: 12px 14px; font-size: 14.5px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.note b { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+.note.ok { background: var(--done-bg); color: var(--ink); }
+.note.ok b { color: var(--done); }
+.step.done .note.ok { background: var(--surface); }
+.note.trap { background: var(--warm-bg); color: var(--ink); }
+.note.trap b { color: var(--warm-ink); }
+.finish { align-self: flex-start; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 500; }
+.step.done .finish { background: transparent; color: var(--text); border: 1px solid var(--line); }
+
+.end {
+  border-radius: 18px; padding: 24px; background: var(--ink); color: var(--bg); display: flex; flex-direction: column; gap: 6px;
+}
+.end h3 { color: var(--bg); font-size: 20px; }
+.end[hidden] { display: none; }
+.bonus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bonus .card { padding: 18px; gap: 6px; }
+.bonus h3 { font-size: 16px; }
+.bonus p { font-size: 14.5px; }
+footer { padding: 36px 0 48px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 720px) {
+  .grid2, .notes, .bonus { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 32px 1fr; gap: 10px; }
+  .node { width: 32px; height: 32px; font-size: 14px; margin-top: 14px; }
+  .road::before { left: 15px; }
+  .head { padding: 14px 16px; }
+  .body { padding: 14px 16px 16px; }
+  .switch { align-self: stretch; }
+  .switch button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Formation GitHub Copilot · OGF · Atelier d'une demi-journée</p>
+    <h1 id="h1">Une application construite sans taper une ligne de code</h1>
+    <p class="lead" id="lead"></p>
+    <div class="switch" role="group" aria-label="Choisir le parcours">
+      <button type="button" id="btn-debutants" data-level="debutants" aria-pressed="true">Débutants · partie 1<small>Une V1 qui tourne</small></button>
+      <button type="button" id="btn-projet" data-level="projet" aria-pressed="false">Débutants · partie 2<small>Un projet inconnu</small></button>
+      <button type="button" id="btn-avances" data-level="avances" aria-pressed="false">Avancés<small>Une V1 industrialisée</small></button>
+    </div>
+  </header>
+</div>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <div class="meter">
+      <div class="meter-top"><b id="m-steps"></b><span id="m-left"></span></div>
+      <div class="track" role="progressbar" aria-label="Progression du parcours" aria-valuemin="0" aria-valuemax="100" id="m-track"><div class="fill" id="m-fill"></div></div>
+    </div>
+    <label class="clock" for="start-time">Début <input type="time" id="start-time" value="13:30"> <span>fin vers <b id="m-end"></b></span></label>
+    <button type="button" class="ghost" id="btn-expand">Tout déplier</button>
+    <button type="button" class="ghost" id="btn-reset">Réinitialiser</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <section aria-labelledby="t-sujet">
+    <h2 class="sec-title" id="t-sujet">Le sujet et les règles du jeu</h2>
+    <div class="grid2">
+      <div class="card brief">
+        <p class="label">Sujet imposé</p>
+        <h3 id="brief-title">Agenda des cérémonies</h3>
+        <p id="brief-text"></p>
+        <div class="chips" id="brief-chips"></div>
+        <button type="button" class="ghost" id="btn-brief" style="align-self:flex-start">Copier le sujet</button>
+      </div>
+      <div class="card">
+        <p class="label">Règles du jeu</p>
+        <ol class="rules" id="rules"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-road">
+    <div class="road-head">
+      <h2 class="sec-title" id="t-road"></h2>
+      <p id="road-sub"></p>
+    </div>
+    <ol class="road" id="road"></ol>
+    <div class="end" id="end" hidden>
+      <h3>Parcours terminé</h3>
+      <p id="end-text"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-bonus">
+    <h2 class="sec-title" id="t-bonus">En avance ? Les missions bonus</h2>
+    <div class="bonus" id="bonus"></div>
+  </section>
+
+  <footer>Expertime pour OGF · Formation GitHub Copilot 2026 · Votre progression est enregistrée dans ce navigateur uniquement.</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var BRIEF_COMMON = "Les agences planifient les cérémonies dans leurs salles. L'application permet de voir l'agenda de la semaine par agence, de planifier une cérémonie (référence de dossier, type, agence, salle, date, heure de début, durée), de changer son statut (à confirmer, confirmée, annulée) et de refuser deux cérémonies qui se chevauchent dans la même salle. Données fictives uniquement, et aucune donnée nominative : un dossier est désigné par sa référence (DOS-2026-0412), jamais par un nom.";
+
+  var DATA = {
+    debutants: {
+      lead: "Vous décrivez, Copilot écrit, vous vérifiez. En trois heures et demie, votre binôme part d'un dossier vide et arrive à une application qui démarre, avec trois écrans et une règle métier prouvée par un test.",
+      title: "Parcours Débutants · partie 1",
+      h1: "Une application construite sans taper une ligne de code",
+      briefTitle: "Agenda des cérémonies",
+      brief: BRIEF_COMMON + " Stack : API minimale .NET 10, front Vue 3, stockage en mémoire.",
+      chips: ["3 écrans", "1 règle testée", ".NET 10 + Vue 3", "Stockage en mémoire"],
+      rules: [
+        ["Zéro ligne tapée à la main.", "Une erreur ? Collez-la dans le chat et décrivez ce que vous attendiez."],
+        ["Une demande, un résultat vérifiable.", "Si vous ne savez pas comment vérifier, la demande est trop grosse."],
+        ["Un commit à chaque étape qui marche.", "C'est votre point de retour quand l'agent s'égare."],
+        ["Deux échecs de suite : on revient au dernier commit.", "Puis on reformule, au lieu d'insister."],
+        ["Vous relisez tout ce qui est livré.", "Vous devez pouvoir expliquer le code que vous n'avez pas écrit."],
+        ["Une étape, une nouvelle conversation.", "Un chat trop long perd le fil. Le brief et le plan sont dans le dépôt : repartez d'un chat neuf."]
+      ],
+      end: "Présentez votre démo en deux minutes : l'agenda, une création, un conflit refusé. Gardez sous la main un prompt qui a bien marché et un qui a échoué pour le débrief.",
+      steps: [
+        {
+          id: "b1", title: "Préparer le terrain", min: 15, mode: "Poste",
+          goal: "Un dossier vide, un dépôt Git et un chat Copilot prêt à travailler.",
+          tasks: [
+            "Créer un dossier vide `agenda-ceremonies` et l'ouvrir dans VS Code",
+            "Ouvrir la vue Chat et vérifier que vous êtes connecté avec le compte OGF",
+            "Vérifier les réglages du chat : Copilot Fusion en effort Standard, validation manuelle des commandes",
+            "Sélectionner l'agent Agent et lancer le premier prompt",
+            "Lire chaque commande proposée avant de l'autoriser"
+          ],
+          prompt: "Initialise un dépôt Git dans ce dossier, ajoute un .gitignore adapté à .NET et à Node, puis fais un premier commit. Dis-moi ensuite quelles versions de .NET et de Node sont installées sur ce poste.",
+          ok: "Un premier commit existe et vous connaissez les versions de .NET et de Node du poste.",
+          trap: "Partir d'un dossier qui contient déjà du code : l'agent s'en inspirera, en bien comme en mal."
+        },
+        {
+          id: "b2", title: "Cadrer le besoin", min: 15, mode: "Ask",
+          goal: "Transformer le sujet en un brief d'une page, avec ce qui est hors périmètre.",
+          tasks: [
+            "Passer sur l'agent Ask, coller le prompt puis le sujet imposé",
+            "Répondre aux questions de Copilot, en restant sur ce qui tient dans la demi-journée",
+            "Repasser sur Agent et faire enregistrer le résumé dans `docs/brief.md`",
+            "Relire le brief et faire retirer tout ce qui dépasse le sujet"
+          ],
+          prompt: "Je dois construire en une demi-journée l'application décrite ci-dessous. Avant toute proposition technique, pose-moi au maximum 5 questions pour lever les ambiguïtés. Ensuite, résume le besoin : utilisateurs, 3 écrans, règles métier, et ce qui est hors périmètre.\n\n[Collez ici le sujet imposé]",
+          ok: "`docs/brief.md` tient sur une page et liste noir sur blanc ce qui ne sera pas fait.",
+          trap: "Accepter toutes les bonnes idées de Copilot (authentification, notifications, statistiques) : le périmètre explose avant la première ligne."
+        },
+        {
+          id: "b3", title: "Faire valider un plan", min: 20, mode: "Plan",
+          goal: "Un plan en cinq étapes au plus, chacune vérifiable, que vous avez corrigé avant de l'accepter.",
+          tasks: [
+            "Passer sur l'agent Plan et lancer le prompt",
+            "Vérifier que chaque étape dit comment on constate qu'elle est finie",
+            "Demander au moins une modification du plan avant de le valider",
+            "Faire enregistrer le plan validé dans `docs/plan.md`, puis commit"
+          ],
+          prompt: "À partir de docs/brief.md, propose un plan de réalisation en 5 étapes maximum. Contraintes : API minimale .NET 10, front Vue 3 avec Vite et TypeScript, données en mémoire, données fictives uniquement. Chaque étape doit donner un résultat que je peux vérifier à l'écran ou par un test. N'écris pas de code.",
+          ok: "Chaque étape du plan porte son critère de vérification, et le plan est dans le dépôt.",
+          trap: "Valider un plan en quinze étapes sans le lire. Demandez à Copilot de regrouper et de couper."
+        },
+        {
+          id: "b4", title: "Obtenir un squelette qui démarre", min: 25, mode: "Agent",
+          goal: "Une API et un front qui se parlent, visibles dans le navigateur.",
+          tasks: [
+            "Lancer le prompt avec l'agent Agent",
+            "Laisser l'agent démarrer l'API et le front, sans rien corriger vous-même",
+            "Ouvrir la page et vérifier que les six cérémonies viennent bien de l'API",
+            "Vérifier qu'aucun nom de personne n'apparaît dans les données fictives",
+            "Demander le commit"
+          ],
+          prompt: "Réalise l'étape 1 du plan : crée l'API .NET 10 dans src/api et le front Vue 3 dans src/web. L'API expose GET /api/ceremonies avec 6 cérémonies fictives (référence de dossier, type, agence, salle, date, heure de début, durée, statut). Le front affiche la liste brute. Configure le proxy de Vite vers l'API. Lance les deux et vérifie que la page répond avant de me rendre la main.",
+          ok: "Le navigateur affiche six cérémonies servies par l'API, et l'état est commité.",
+          trap: "Autoriser les commandes sans les lire. Une commande que vous ne comprenez pas se fait expliquer avant d'être lancée."
+        },
+        {
+          id: "b4i", title: "Apprendre vos règles à Copilot", min: 10, mode: "Agent",
+          goal: "Un fichier d'instructions court, lu par Copilot à chaque demande, avec les règles propres à ce projet.",
+          tasks: [
+            "Lancer `/init` dans le chat et lire le fichier `.github/copilot-instructions.md` généré",
+            "Lancer le prompt pour le réduire et y ajouter vos trois règles",
+            "Relire : supprimer toute ligne qu'on ne pourrait pas vérifier en relisant le code",
+            "Demander le commit"
+          ],
+          prompt: "Réduis .github/copilot-instructions.md à moins de 25 lignes : garde uniquement ce qui est propre à ce projet et supprime les généralités. Ajoute ces trois règles : aucune donnée nominative dans le code, les données fictives et les journaux ; toute règle métier a un test écrit avant le code ; les erreurs de validation sont renvoyées par l'API avec un message en français.",
+          ok: "Le fichier fait moins de 25 lignes, il est commité, et chaque ligne se vérifie en relisant le code.",
+          trap: "Garder le fichier généré tel quel : des généralités que Copilot applique déjà, et rien de ce qui fait votre projet."
+        },
+        {
+          id: "b5", title: "Écran 1 : l'agenda de la semaine", min: 30, mode: "Agent",
+          goal: "Une vue par jour, filtrable par agence, où le statut se lit d'un coup d'œil.",
+          tasks: [
+            "Demander la vue semaine avec le prompt",
+            "Tester le filtre par agence et le changement de semaine",
+            "Corriger l'affichage en décrivant ce que vous voyez, une remarque à la fois, avec une capture d'écran glissée dans le chat",
+            "Demander à Copilot la liste des fichiers modifiés et la parcourir",
+            "Demander le commit"
+          ],
+          prompt: "Transforme la liste en agenda de la semaine : une colonne par jour du lundi au samedi, les cérémonies triées par heure, une pastille de couleur par statut. Ajoute un filtre par agence et deux boutons pour changer de semaine. Ne modifie l'API que si c'est nécessaire, et dis-moi ce que tu as changé.",
+          ok: "Le filtre et le changement de semaine fonctionnent, et vous savez quels fichiers ont bougé.",
+          trap: "Dicter la solution (« mets un flex ») au lieu de décrire le symptôme (« la colonne du samedi déborde à droite »)."
+        },
+        {
+          id: "b6", title: "Écran 2 : planifier une cérémonie", min: 30, mode: "Agent",
+          goal: "Un formulaire dont les données sont contrôlées par l'API, pas seulement par le navigateur.",
+          tasks: [
+            "Demander le formulaire avec le prompt",
+            "Saisir une cérémonie valide et la voir apparaître dans l'agenda",
+            "Saisir une durée de 5 minutes et une date passée : le refus doit être lisible",
+            "Demander à Copilot d'appeler l'API directement avec une donnée invalide",
+            "Demander le commit"
+          ],
+          prompt: "Ajoute un formulaire « Planifier une cérémonie » : référence de dossier, type, agence, salle, date, heure, durée. L'API valide les données (champs obligatoires, durée entre 15 et 240 minutes, date non passée) et renvoie une erreur claire. Le formulaire affiche l'erreur à côté du champ concerné. Après création, l'agenda se met à jour sans recharger la page.",
+          ok: "Une saisie invalide est refusée par l'API avec un message compréhensible, une saisie valide apparaît dans l'agenda.",
+          trap: "Une validation uniquement dans le formulaire : l'API accepte alors n'importe quoi dès qu'on la contourne."
+        },
+        {
+          id: "b7", title: "Une règle métier, prouvée par un test", min: 25, mode: "Agent",
+          goal: "La règle de non-chevauchement, écrite en français, testée avant d'être codée.",
+          tasks: [
+            "Faire écrire la règle R1 dans `docs/regles.md`",
+            "Lancer le prompt et regarder les tests échouer avant l'implémentation",
+            "Vérifier le cas limite : fin à 11 h 00, début à 11 h 00, c'est autorisé",
+            "Provoquer un conflit à l'écran et lire le message affiché",
+            "Demander le commit"
+          ],
+          prompt: "Règle R1 : deux cérémonies non annulées ne peuvent pas se chevaucher dans la même salle. Une cérémonie qui se termine à 11 h 00 n'empêche pas une autre de commencer à 11 h 00. Écris d'abord des tests xUnit à partir de cette règle, sans t'appuyer sur le code existant. Lance-les, montre-moi qu'ils échouent, puis implémente la règle jusqu'à ce qu'ils passent. Ne modifie jamais un test pour le faire passer : si un test te semble faux, arrête-toi et explique. L'API répond 409 en cas de conflit et le formulaire affiche le message.",
+          ok: "Les tests passent, et un conflit créé à l'écran est refusé avec un message clair.",
+          trap: "Demander « ajoute des tests » après coup : des tests écrits à partir du code figent ses bugs au lieu de les révéler."
+        },
+        {
+          id: "b8", title: "Relire ce que vous n'avez pas écrit", min: 20, mode: "Ask",
+          goal: "Comprendre l'application et corriger ses deux plus gros défauts.",
+          tasks: [
+            "En Ask, demander le trajet d'une création, du formulaire au stockage, en dix lignes",
+            "Lancer le prompt de relecture et lire les constats",
+            "Vérifier vous-même : aucune donnée nominative dans le code, les données fictives et les journaux",
+            "Faire lister les paquets NuGet et npm ajoutés : chacun existe-t-il vraiment, et sert-il à quelque chose ?",
+            "Choisir deux constats et les faire corriger par l'agent Agent",
+            "Demander le commit"
+          ],
+          prompt: "Relis tout le dépôt comme un relecteur exigeant. Liste, par gravité, les problèmes de sécurité, les données personnelles qui apparaîtraient dans le code, les données fictives ou les journaux, le code inutile, les validations manquantes et les dépendances ajoutées (NuGet, npm) avec leur utilité. Pour chaque constat, cite le fichier et la ligne. Ne modifie rien.",
+          ok: "Chacun dans le binôme sait expliquer le trajet d'une création sans regarder le code.",
+          trap: "Livrer une application que personne dans le binôme ne sait expliquer. Le code généré reste sous votre responsabilité."
+        },
+        {
+          id: "b9", title: "Finir et montrer", min: 20, mode: "Agent",
+          goal: "Un dépôt qu'un autre binôme peut lancer, et une démo de deux minutes.",
+          tasks: [
+            "Faire écrire le README avec le prompt",
+            "Fermer tout, puis relancer l'application en suivant uniquement le README",
+            "Préparer la démo : l'agenda, une création, un conflit refusé",
+            "Noter un prompt qui a bien marché et un prompt qui a échoué",
+            "Demander le commit final"
+          ],
+          prompt: "Écris un README court : à quoi sert l'application, comment la lancer en trois commandes, comment lancer les tests, et ce qui reste à faire. Vérifie toi-même que les commandes du README fonctionnent.",
+          ok: "Un autre binôme lance votre application avec le seul README.",
+          trap: "Ajouter une dernière fonctionnalité dix minutes avant la démo. On montre le dernier commit qui marche."
+        }
+      ],
+      bonus: [
+        ["Écran de détail", "Une page par cérémonie, avec le changement de statut et une confirmation avant d'annuler."],
+        ["Vue par salle", "Le même agenda, basculé par salle, sans dupliquer le code de la vue par jour."],
+        ["Dans l'app Copilot", "Confier un petit ajout à une session de l'app, puis relire le diff avant de valider."]
+      ]
+    },
+
+    projet: {
+      lead: "Deuxième partie du parcours Débutants. Vous arrivez sur une application existante que vous n'avez jamais vue : vous la comprenez avec Ask, vous révélez un bug par des tests, vous relisez un code généré et vous livrez une évolution de bout en bout.",
+      title: "Parcours Débutants · partie 2",
+      h1: "Prendre en main un projet que vous n'avez pas écrit",
+      briefTitle: "Le dépôt d'exercice « Devis d'obsèques »",
+      brief: "Une application existante de gestion de devis : API .NET 10 (src/DevisObseques.Api), front Vue 3 (src/web), tests xUnit, règles métier dans docs/regles-metier.md. Chaque binôme travaille sur une branche atelier/<prénom> et ne pousse jamais sur main. Données fictives uniquement : n'y ajoutez aucune donnée réelle de familles ou de défunts.",
+      chips: ["Code existant", "API .NET 10 + Vue 3", "Règles métier écrites", "Données fictives"],
+      rules: [
+        ["Comprendre avant de modifier.", "Ask d'abord : il ne touche à rien."],
+        ["Vérifier ce que Copilot affirme.", "Ouvrez le fichier cité : une réponse sûre d'elle n'est pas une preuve."],
+        ["Les règles métier font foi.", "Un test s'écrit à partir de docs/regles-metier.md, pas à partir du code."],
+        ["Respecter l'existant.", "Mêmes conventions, mêmes dossiers : dites à Copilot ce qu'il ne doit pas toucher."],
+        ["Un sujet, une conversation, un commit.", "Sur votre branche atelier/<prénom>, jamais sur main."]
+      ],
+      end: "Chaque binôme partage en une minute ce qui a bien marché et ce qui a coincé. Gardez sous la main la réponse où Copilot s'est trompé : c'est le meilleur support du débrief.",
+      steps: [
+        {
+          id: "p1", title: "Installer et lancer le projet", min: 15, mode: "Poste",
+          goal: "L'application tourne sur votre poste et les tests sont verts avant toute modification.",
+          tasks: [
+            "Cloner le dépôt et créer la branche `atelier/<prenom>`",
+            "Lancer `dotnet test FormationCopilot.slnx` : tous les tests passent",
+            "Lancer l'API puis le front comme indiqué dans le README, et ouvrir http://localhost:5173",
+            "Vérifier que la liste affiche quatre devis",
+            "Lancer le prompt avec l'agent Ask"
+          ],
+          prompt: "Explique-moi en dix lignes ce que fait ce dépôt, comment il est organisé et comment le lancer en local. Cite les fichiers sur lesquels tu t'appuies.",
+          ok: "Quatre devis s'affichent, les tests sont verts, et vous savez où sont l'API, le front et les règles métier.",
+          trap: "Modifier avant d'avoir vu l'application fonctionner : vous ne saurez plus si une panne vient de vous."
+        },
+        {
+          id: "p2", title: "Découvrir un dépôt inconnu", min: 20, mode: "Ask",
+          goal: "Répondre à cinq questions sur un code que vous n'avez pas lu, puis vérifier chaque réponse.",
+          tasks: [
+            "Avec l'agent Ask, poser les cinq questions, sans lire le code au préalable",
+            "Pour chaque réponse, ouvrir le fichier cité et vérifier que Copilot dit vrai",
+            "Demander le trajet d'une création de devis, du formulaire au stockage",
+            "Noter pour le débrief une réponse imprécise ou que le code ne confirme pas"
+          ],
+          prompt: "Réponds à ces cinq questions en citant pour chacune le fichier et la méthode concernés.\n1. Où est calculé le total TTC d'un devis, et dans quel ordre les calculs sont-ils faits ?\n2. Que répond l'API si on ajoute une prestation à un devis déjà accepté ? Quel code HTTP, quel message ?\n3. Quels taux de TVA existent, et d'où viennent-ils ?\n4. En développement, comment le front Vue joint-il l'API ?\n5. Où sont stockés les devis ? Que se passe-t-il au redémarrage de l'API ?",
+          ok: "Cinq réponses vérifiées dans le code, dont au moins une où Copilot a été imprécis.",
+          trap: "Croire une réponse parce qu'elle cite un fichier. Le fichier existe-t-il, et dit-il vraiment cela ?"
+        },
+        {
+          id: "p3", title: "Prompt vague contre prompt précis", min: 20, mode: "Agent",
+          goal: "Mesurer sur le même besoin ce que le contexte et les contraintes changent au résultat.",
+          tasks: [
+            "Envoyer le prompt vague tel quel, et observer sans rien corriger",
+            "Noter ce que Copilot a décidé à votre place : filtre sur quoi, front ou API, quel composant, quel style",
+            "Annuler avec `git restore .` et `git clean -fd`, puis ouvrir une nouvelle conversation",
+            "Rédiger votre prompt pour le vrai besoin : filtrer par statut avec une liste déroulante, « Tous » par défaut, dans le navigateur, sans nouvel appel à l'API",
+            "Comparer les deux résultats : fichiers modifiés, respect de l'existant, temps passé à corriger"
+          ],
+          promptLabel: "Prompt vague, à envoyer tel quel",
+          prompt: "Ajoute un filtre sur la liste des devis.",
+          ok: "Votre prompt précis nomme le fichier, le comportement attendu, ce qu'il ne faut pas toucher et la façon de vérifier.",
+          trap: "Corriger à la main le résultat du prompt vague. On l'annule, et on reformule."
+        },
+        {
+          id: "p4", title: "Le bug caché", min: 30, mode: "Agent",
+          goal: "Révéler un écart entre le code et les règles métier, grâce à des tests écrits à partir des règles.",
+          tasks: [
+            "Ajouter `docs/regles-metier.md` au contexte du chat et lancer le prompt",
+            "Lancer `dotnet test` : au moins un test doit échouer",
+            "Pour chaque échec, décider qui a raison : le test, le code ou la règle",
+            "Faire corriger ce qui doit l'être, sans modifier un test pour le faire passer",
+            "Relancer jusqu'au vert, puis demander le commit"
+          ],
+          prompt: "À partir des règles R1 à R6 et R10 de docs/regles-metier.md, et sans t'appuyer sur l'implémentation actuelle, écris les tests xUnit de CalculateurDevis en reprenant les conventions des tests existants. Lance-les et montre-moi ceux qui échouent, sans rien corriger.",
+          ok: "Au moins un test rouge a révélé un écart, et vous savez dire qui avait raison.",
+          trap: "Demander « écris les tests de cette classe » sans fournir les règles : Copilot décrit le code actuel, bug compris, et tout passe."
+        },
+        {
+          id: "p5", title: "Chasse aux erreurs", min: 20, mode: "Ask",
+          goal: "Relire un code généré qui a l'air correct, et comparer votre regard à celui de Copilot.",
+          tasks: [
+            "Relire `exercices/chasse-aux-erreurs/ExportDevisService.cs` pendant dix minutes, sans Copilot, et lister les problèmes",
+            "Lancer le prompt de relecture avec l'agent Ask",
+            "Comparer les deux listes : qu'avez-vous vu que Copilot a manqué, et inversement ?",
+            "Vérifier vous-même un constat de Copilot que vous n'aviez pas trouvé"
+          ],
+          prompt: "Relis exercices/chasse-aux-erreurs/ExportDevisService.cs comme un relecteur exigeant, au regard des règles R12 et R13 de docs/regles-metier.md. Liste les problèmes par gravité, avec la ligne et la raison. Vérifie aussi que chaque API utilisée existe réellement dans .NET. Ne modifie rien.",
+          ok: "Deux listes comparées et au moins quatre problèmes confirmés dans le fichier.",
+          trap: "Un code qui a l'air correct n'est pas un code correct : une API peut avoir été inventée."
+        },
+        {
+          id: "p6", title: "Une fonctionnalité de bout en bout", min: 40, mode: "Plan puis Agent",
+          goal: "Ajouter le lieu de la cérémonie à un devis, de l'API au front, en respectant le code existant.",
+          tasks: [
+            "Lancer le prompt avec l'agent Plan",
+            "Relire et corriger le plan avant de lancer quoi que ce soit : fichiers concernés, ordre, tests",
+            "Passer sur l'agent Agent pour exécuter le plan validé",
+            "Vérifier : `dotnet test`, `npm run build`, puis un essai dans le navigateur",
+            "Relire le diff complet avant le commit"
+          ],
+          prompt: "Le conseiller veut renseigner le lieu de la cérémonie sur un devis : champ texte facultatif de 100 caractères au maximum, saisi à la création du devis et affiché sur la page de détail. Une valeur trop longue est refusée par l'API avec un message en français. Un test couvre le cas accepté et le cas refusé. Propose un plan qui respecte les conventions du code existant, de l'API au front, sans écrire de code.",
+          ok: "Le champ traverse l'API et le front, les tests passent, et le diff a été relu en entier.",
+          trap: "Une validation oubliée côté API, ou une exception levée là où le code existant renvoie un résultat en échec."
+        }
+      ],
+      bonus: [
+        ["Ramène ton ticket", "Un petit ticket réel de votre backlog, traité avec Ask, un plan, l'exécution puis la relecture."],
+        ["Compteur par statut", "Afficher le nombre de devis par statut en haut de la liste."],
+        ["Quantité limitée", "Refuser l'ajout d'une prestation en quantité supérieure à 99, test à l'appui."]
+      ]
+    },
+
+    avances: {
+      lead: "Même produit, autre exigence : vous ne pilotez plus un agent, vous installez le cadre qui permet à plusieurs agents de livrer proprement. Instructions, spécification, CI, pull requests, travail en parallèle et revues.",
+      title: "Parcours Avancés",
+      h1: "Une application construite sans taper une ligne de code",
+      briefTitle: "Agenda des cérémonies",
+      brief: BRIEF_COMMON + " En plus pour ce parcours : conflits de salle et d'équipe, persistance EF Core et SQLite, export iCalendar de l'agenda d'une salle, CI, et tout passe par des pull requests.",
+      chips: ["Instructions du dépôt", "CI et PR obligatoires", "Cloud agent", "Agent relecteur", "MCP"],
+      rules: [
+        ["Zéro ligne tapée à la main.", "Y compris les instructions, les issues et la CI."],
+        ["Un écart de convention se corrige dans les instructions.", "Corrigé dans le code seulement, il reviendra."],
+        ["Rien n'arrive sur main sans pull request verte.", "La CI juge le travail des agents à votre place."],
+        ["Aucun test n'est modifié pour passer au vert.", "L'agent s'arrête et explique, vous décidez."],
+        ["Une PR d'agent se relit comme celle d'un collègue.", "Et vous suivez vos crédits IA pendant l'atelier."],
+        ["Un lot, une session, des permissions manuelles.", "Pas de mode « Allow all », et toute nouvelle dépendance est vérifiée avant d'être acceptée."]
+      ],
+      end: "Démo de trois minutes : l'agenda, un conflit refusé, l'export .ics et une pull request livrée par le cloud agent. Apportez au débrief vos chiffres et les trois lignes que vous verseriez au kit d'équipe OGF.",
+      steps: [
+        {
+          id: "a1", title: "Écrire les règles avant le code", min: 20, mode: "Agent",
+          goal: "Des instructions de dépôt courtes, qui disent ce qu'un agent ne peut pas deviner.",
+          tasks: [
+            "Créer le dépôt du binôme et l'ouvrir dans VS Code",
+            "Lancer le prompt et répondre à l'interview de Copilot",
+            "Y faire figurer : erreurs par type résultat, `TimeProvider`, aucune donnée personnelle dans les journaux",
+            "Ajouter un fichier `*.instructions.md` ciblé sur `src/web/**` pour les conventions Vue",
+            "Relire : supprimer toute ligne qu'on ne pourrait pas vérifier en revue, puis commit"
+          ],
+          prompt: "Je démarre un dépôt vide : API .NET 10 et front Vue 3. Interroge-moi, une question à la fois, sur les conventions de l'équipe (langue du code métier, gestion des erreurs, accès à l'horloge, journalisation et données personnelles, nommage des tests, structure des dossiers). Rédige ensuite .github/copilot-instructions.md en moins de 40 lignes, sans généralités : uniquement ce qu'un agent ne peut pas deviner en lisant le code.",
+          ok: "Le fichier fait moins de 40 lignes et chaque ligne se vérifie dans une revue.",
+          trap: "Des instructions fleuve. Chaque ligne est relue à chaque requête : le superflu coûte du contexte et dilue l'essentiel."
+        },
+        {
+          id: "a2", title: "Spécifier et découper", min: 20, mode: "Plan",
+          goal: "Une spécification testable et des lots qui peuvent avancer sans se marcher dessus.",
+          tasks: [
+            "Lancer le prompt avec l'agent Plan et répondre aux questions de conception",
+            "Faire écrire `docs/spec.md` et `docs/regles-metier.md` (règles numérotées R1, R2…)",
+            "Figer le contrat d'API dans la spécification avant tout découpage",
+            "Faire créer une issue GitHub par lot, avec ses critères d'acceptation",
+            "Repérer deux lots parallélisables qui ne touchent pas aux mêmes fichiers"
+          ],
+          prompt: "À partir du sujet ci-dessous, rédige docs/spec.md : objectif, critères d'acceptation numérotés et vérifiables, règles métier numérotées (R1, R2…), cas limites, contrat d'API, hors périmètre. Pose-moi d'abord les questions dont la réponse change la conception. Propose ensuite un découpage en lots livrables indépendamment, en signalant ceux qui peuvent avancer en parallèle sans toucher aux mêmes fichiers.\n\n[Collez ici le sujet imposé]",
+          ok: "Chaque critère d'acceptation peut devenir un test, et deux lots parallélisables sont identifiés.",
+          trap: "Paralléliser avant d'avoir figé le contrat d'API : deux agents inventent alors deux contrats."
+        },
+        {
+          id: "a3", title: "Squelette, tests et CI", min: 25, mode: "Agent",
+          goal: "Un dépôt où rien n'entre sur main sans build et tests verts.",
+          tasks: [
+            "Lancer le prompt et laisser l'agent ouvrir la pull request",
+            "Vérifier que le workflow tourne sur la PR, côté API et côté front",
+            "Relire `copilot-setup-steps.yml` : sans lui, le cloud agent de l'étape 5 ne pourra ni compiler ni tester",
+            "Protéger `main` : pull request obligatoire et checks requis",
+            "Fusionner la première PR verte"
+          ],
+          prompt: "Crée le squelette : solution .NET 10 avec une API minimale et un projet de tests xUnit, front Vue 3 + Vite + TypeScript avec Vitest, et un workflow GitHub Actions qui compile et lance tous les tests à chaque pull request. Un test trivial de chaque côté suffit. Ajoute un contrôle des secrets (gitleaks) au workflow, et le fichier copilot-setup-steps.yml qui prépare l'environnement du cloud agent : SDK .NET 10, Node, restauration des paquets. Travaille sur une branche et ouvre la pull request.",
+          ok: "Une première PR verte est fusionnée et `main` refuse les pushs directs.",
+          trap: "Remettre la CI à plus tard. Sans checks, c'est vous qui relisez tout, et vous n'en aurez pas le temps."
+        },
+        {
+          id: "a4", title: "Première tranche, tests d'abord", min: 30, mode: "Agent",
+          goal: "Créer et lister des cérémonies de bout en bout, chaque critère relié à un test.",
+          tasks: [
+            "Lancer le prompt sur le lot 1 et laisser l'agent itérer jusqu'au vert",
+            "Relire le diff : les conventions des instructions sont-elles respectées ?",
+            "Pour chaque écart, faire corriger les instructions, puis redemander le changement",
+            "Lire les doutes signalés par l'agent et trancher",
+            "Fusionner la PR verte"
+          ],
+          prompt: "Réalise le lot 1 de docs/spec.md. Commence par écrire les tests à partir des critères d'acceptation et de docs/regles-metier.md, lance-les pour constater qu'ils échouent, puis implémente jusqu'au vert. Respecte .github/copilot-instructions.md. Termine par un résumé : fichiers modifiés, critères couverts, points sur lesquels tu as un doute.",
+          ok: "La PR est verte et vous pouvez citer le test qui couvre chaque critère du lot.",
+          trap: "Reprendre le code à la main quand l'agent s'écarte d'une convention. Le défaut est dans les instructions."
+        },
+        {
+          id: "a5", title: "Deux agents en parallèle", min: 30, mode: "Cloud + local",
+          goal: "Deux lots livrés en même temps, dont un que vous n'avez pas piloté.",
+          tasks: [
+            "Créer l'issue de l'export iCalendar avec le texte ci-dessous et l'assigner à Copilot",
+            "En session locale, lancer le lot des conflits de salle et d'équipe (R1, R2)",
+            "Suivre la session du cloud agent sans l'interrompre",
+            "Relire sa PR comme celle d'un collègue, avec des commentaires dans la PR",
+            "Fusionner les deux PR et faire résoudre un éventuel conflit par l'agent"
+          ],
+          promptLabel: "Issue à assigner à Copilot",
+          prompt: "Titre : Export iCalendar de l'agenda d'une salle\n\nEn tant qu'agent d'accueil, je télécharge l'agenda d'une salle pour une semaine au format .ics.\n\nCritères d'acceptation :\n1. GET /api/salles/{id}/agenda.ics?semaine=2026-W49 renvoie un fichier iCalendar valide.\n2. Chaque événement porte le type de cérémonie et la référence de dossier, sans aucune donnée nominative.\n3. Les cérémonies annulées sont exclues.\n4. Des tests xUnit couvrent les trois critères.\n\nContraintes : respecter .github/copilot-instructions.md et ne pas modifier le contrat des endpoints existants.",
+          ok: "Deux PR sont fusionnées, dont celle du cloud agent, relue et commentée par vous.",
+          trap: "Une issue vague donne une PR vague. Et deux agents sur les mêmes fichiers, c'est un conflit de fusion garanti. Visez un lot de moins d'une heure : une session du cloud agent est limitée à 59 minutes."
+        },
+        {
+          id: "a6", title: "Outiller vos agents", min: 20, mode: "Personnalisation",
+          goal: "Un prompt réutilisable, un agent relecteur et une source de documentation fiable.",
+          tasks: [
+            "Faire créer `.github/prompts/nouvelle-regle.prompt.md` : règle, tests, puis implémentation",
+            "Créer l'agent relecteur avec le prompt (`.github/agents/relecteur-rgpd.agent.md`)",
+            "Brancher dans `.vscode/mcp.json` le serveur MCP indiqué par le formateur",
+            "Lui faire vérifier une API .NET 10 utilisée dans le projet",
+            "Ajouter une règle R3 avec le prompt réutilisable, sans autre consigne"
+          ],
+          prompt: "Crée un agent personnalisé « relecteur-rgpd » en lecture seule. Sa mission : relire un diff et signaler toute donnée personnelle (familles, défunts, salariés) dans le code, les données de test, les journaux, les noms de fichiers et les exports ; vérifier aussi la finalité de chaque nouvelle donnée collectée. Format de sortie : tableau gravité / constat / fichier / correction proposée. Il ne modifie jamais de fichier.",
+          ok: "Le prompt réutilisable a livré R3 sans consigne supplémentaire, et le relecteur a rendu un rapport sur la dernière PR.",
+          trap: "Brancher un serveur MCP trouvé sur Internet. Seul celui validé pour l'atelier est autorisé."
+        },
+        {
+          id: "a7", title: "Persistance sans régression", min: 20, mode: "Plan puis Agent",
+          goal: "Passer de la mémoire à SQLite sans qu'un seul test existant soit affaibli.",
+          tasks: [
+            "Lancer le prompt et valider le plan de migration avant tout code",
+            "Faire vérifier les API EF Core utilisées auprès du serveur MCP",
+            "Contrôler le diff du dossier de tests : vide, ou justifié ligne à ligne",
+            "Redémarrer l'API : les données doivent survivre",
+            "Fusionner la PR verte"
+          ],
+          prompt: "Remplace le stockage en mémoire par EF Core avec SQLite. Propose d'abord un plan et attends ma validation. Contrainte forte : aucun test existant ne doit être modifié ni supprimé ; s'il faut en changer un, arrête-toi et explique pourquoi. Ajoute une migration initiale et un jeu de données fictives.",
+          ok: "Tous les tests passent, le diff des tests est vide ou justifié, les données survivent au redémarrage.",
+          trap: "Un agent pressé obtient le vert en affaiblissant un test. Le diff des tests se relit en premier."
+        },
+        {
+          id: "a8", title: "Revue croisée", min: 25, mode: "Revue",
+          goal: "Trois regards sur la même PR, et la liste de ce que chacun a vu.",
+          tasks: [
+            "Demander une revue Copilot sur la pull request ouverte",
+            "Lancer l'agent relecteur-rgpd sur le même diff",
+            "Échanger les dépôts avec le binôme voisin : dix minutes de relecture humaine",
+            "Vérifier aussi les dépendances ajoutées et la taille de la PR : au-delà de 400 lignes, elle se découpe",
+            "Classer les constats : revue Copilot, agent relecteur ou humain",
+            "Faire corriger les constats confirmés avec le prompt"
+          ],
+          prompt: "Voici les constats de revue sur la pull request en cours : [collez les constats]. Pour chacun, dis si tu es d'accord et pourquoi. Corrige ceux que tu confirmes, un commit par constat, avec un test qui prouve la correction quand c'est possible. Ne touche à rien d'autre.",
+          ok: "Chaque constat est classé par source et les constats confirmés sont corrigés, test à l'appui.",
+          trap: "Prendre une revue d'agent sans constat pour une preuve de qualité. Les défauts de finalité ne se voient pas dans une ligne de code."
+        },
+        {
+          id: "a9", title: "Démo et bilan chiffré", min: 20, mode: "Agent",
+          goal: "Montrer le produit, et mesurer la manière dont il a été construit.",
+          tasks: [
+            "Faire produire le bilan avec le prompt",
+            "Relever : nombre de PR, part livrée par le cloud agent, reprises manuelles, crédits consommés",
+            "Choisir trois lignes à verser au kit d'équipe OGF : une instruction, un prompt, un agent",
+            "Préparer la démo : agenda, conflit refusé, export .ics, une PR du cloud agent"
+          ],
+          prompt: "Analyse l'historique Git et les pull requests de ce dépôt. Produis un bilan d'une page : ce qui a été livré par rapport à docs/spec.md, les critères non couverts, les endroits où les instructions du dépôt ont été contournées, et trois améliorations à apporter à .github/copilot-instructions.md.",
+          ok: "Le bilan tient sur une page et vos trois propositions pour le kit d'équipe sont prêtes.",
+          trap: "Ne montrer que le produit. Au débrief, c'est la méthode qui intéresse les autres binômes."
+        }
+      ],
+      bonus: [
+        ["Un hook de garde", "Un hook qui bloque toute commande de l'agent visant directement la branche main."],
+        ["Une skill d'équipe", "Transformer « nouvelle règle métier » en skill, avec un exemple et une checklist. Dans un nouveau chat, l'agent doit la charger sans qu'on la cite."],
+        ["Direct contre planifié", "Le même lot, une fois sans plan et une fois avec : comparez le temps, les reprises et les défauts."],
+        ["Depuis l'app Copilot", "Lancer deux sessions sur deux lots et les piloter depuis l'app, sans ouvrir l'éditeur."]
+      ]
+    }
+  };
+
+  var KEY = "feuille-route-vibe-ogf-v2";
+  function known(l) { return Object.prototype.hasOwnProperty.call(DATA, l); }
+  var state = { level: "debutants", checks: {}, start: "13:30", open: {} };
+  var storageOk = true;
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && typeof s === "object") {
+          state.checks = s.checks || {};
+          state.start = s.start || "13:30";
+          if (known(s.level)) state.level = s.level;
+        }
+      }
+    } catch (e) { storageOk = false; }
+  }
+  function save() {
+    if (!storageOk) return;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({ level: state.level, checks: state.checks, start: state.start }));
+    } catch (e) { storageOk = false; }
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  // Texte avec `code` entre accents graves
+  function rich(parent, text) {
+    var parts = text.split("`");
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      if (i % 2) parent.appendChild(el("code", null, parts[i]));
+      else parent.appendChild(document.createTextNode(parts[i]));
+    }
+    return parent;
+  }
+  function fmtDur(min) {
+    var h = Math.floor(min / 60), m = min % 60;
+    if (!h) return m + " min";
+    return h + " h" + (m ? " " + (m < 10 ? "0" + m : m) : "");
+  }
+  function addMin(hhmm, min) {
+    var p = /^(\d{1,2}):(\d{2})$/.exec(hhmm || "");
+    if (!p) return "";
+    var t = (parseInt(p[1], 10) * 60 + parseInt(p[2], 10) + min) % 1440;
+    var h = Math.floor(t / 60), m = t % 60;
+    return (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m);
+  }
+  function tid(step, i) { return step.id + "-" + i; }
+  function doneCount(step) {
+    var n = 0;
+    for (var i = 0; i < step.tasks.length; i++) if (state.checks[tid(step, i)]) n++;
+    return n;
+  }
+  function isDone(step) { return doneCount(step) === step.tasks.length; }
+
+  function copy(text, btn, label) {
+    function ok() {
+      btn.textContent = "Copié";
+      setTimeout(function () { btn.textContent = label; }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var done = false;
+      try { done = document.execCommand("copy"); } catch (e) { done = false; }
+      document.body.removeChild(ta);
+      if (done) ok(); else btn.textContent = "Sélectionnez le texte";
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  function renderStatic() {
+    var d = DATA[state.level];
+    $("lead").textContent = d.lead;
+    $("brief-text").textContent = d.brief;
+    var chips = $("brief-chips"); chips.textContent = "";
+    d.chips.forEach(function (c) { chips.appendChild(el("span", "chip", c)); });
+    var rules = $("rules"); rules.textContent = "";
+    d.rules.forEach(function (r) {
+      var li = el("li");
+      var sp = el("span");
+      sp.appendChild(el("b", null, r[0]));
+      sp.appendChild(document.createTextNode(" " + r[1]));
+      li.appendChild(sp);
+      rules.appendChild(li);
+    });
+    $("t-road").textContent = d.title;
+    var total = d.steps.reduce(function (a, s) { return a + s.min; }, 0);
+    $("road-sub").textContent = d.steps.length + " étapes · " + fmtDur(total) + " · cochez chaque action au fur et à mesure";
+    var bonus = $("bonus"); bonus.textContent = "";
+    d.bonus.forEach(function (b) {
+      var c = el("div", "card");
+      c.appendChild(el("h3", null, b[0]));
+      c.appendChild(el("p", null, b[1]));
+      bonus.appendChild(c);
+    });
+    $("end-text").textContent = d.end;
+    ["debutants", "avances"].forEach(function (l) {
+      $("btn-" + l).setAttribute("aria-pressed", String(l === state.level));
+    });
+    $("start-time").value = state.start;
+    $("btn-projet").setAttribute("aria-pressed", String(state.level === "projet"));
+    $("h1").textContent = d.h1;
+    $("brief-title").textContent = d.briefTitle;
+  }
+
+  function firstOpenIndex(steps) {
+    for (var i = 0; i < steps.length; i++) if (!isDone(steps[i])) return i;
+    return -1;
+  }
+
+  function renderRoad() {
+    var d = DATA[state.level];
+    var road = $("road"); road.textContent = "";
+    var cur = firstOpenIndex(d.steps);
+    var elapsed = 0;
+    d.steps.forEach(function (s, idx) {
+      var done = isDone(s);
+      var open = state.open[s.id];
+      if (open === undefined) open = idx === cur;
+      var li = el("li", "step" + (done ? " done" : "") + (idx === cur ? " current" : ""));
+      li.id = "etape-" + s.id;
+      li.appendChild(el("div", "node", done ? "✓" : String(idx + 1)));
+
+      var panel = el("div", "panel");
+      var head = el("button", "head");
+      head.type = "button";
+      head.id = "head-" + s.id;
+      head.setAttribute("aria-expanded", String(open));
+      head.setAttribute("aria-controls", "body-" + s.id);
+      head.appendChild(el("h3", null, s.title));
+      var count = el("span", "count");
+      count.appendChild(document.createTextNode(doneCount(s) + " / " + s.tasks.length));
+      count.appendChild(el("span", "chev"));
+      head.appendChild(count);
+      head.appendChild(el("p", "goal", s.goal));
+      var meta = el("div", "meta");
+      var tagCls = "tag" + (s.mode === "Ask" || s.mode === "Plan" || s.mode === "Agent" ? " " + s.mode : "");
+      meta.appendChild(el("span", tagCls, s.mode));
+      var from = addMin(state.start, elapsed), to = addMin(state.start, elapsed + s.min);
+      meta.appendChild(el("span", "time", s.min + " min" + (from ? " · " + from + " – " + to : "")));
+      head.appendChild(meta);
+      head.addEventListener("click", function () {
+        state.open[s.id] = head.getAttribute("aria-expanded") !== "true";
+        renderRoad();
+      });
+      panel.appendChild(head);
+
+      var body = el("div", "body");
+      body.id = "body-" + s.id;
+      body.hidden = !open;
+      var ul = el("ul", "tasks");
+      s.tasks.forEach(function (t, i) {
+        var id = tid(s, i);
+        var lab = el("label");
+        lab.setAttribute("for", "chk-" + id);
+        var cb = document.createElement("input");
+        cb.type = "checkbox"; cb.id = "chk-" + id; cb.checked = !!state.checks[id];
+        cb.addEventListener("change", function () {
+          if (cb.checked) state.checks[id] = 1; else delete state.checks[id];
+          var nowDone = isDone(s);
+          if (nowDone && !done) {
+            // étape terminée : on la replie et on ouvre la suivante
+            state.open[s.id] = false;
+            var next = d.steps[firstOpenIndex(d.steps)];
+            if (next) state.open[next.id] = true;
+          } else {
+            state.open[s.id] = true;
+          }
+          save(); renderRoad(); renderMeter();
+          var again = $("chk-" + id);
+          if (again && !again.closest("[hidden]")) again.focus();
+        });
+        lab.appendChild(cb);
+        lab.appendChild(rich(el("span"), t));
+        var liT = el("li"); liT.appendChild(lab); ul.appendChild(liT);
+      });
+      body.appendChild(ul);
+
+      var pr = el("div", "prompt");
+      var ptop = el("div", "prompt-top");
+      var plabel = s.promptLabel || "Prompt à copier";
+      ptop.appendChild(el("span", null, plabel));
+      var cbtn = el("button", "copy", "Copier");
+      cbtn.type = "button";
+      cbtn.addEventListener("click", function () { copy(s.prompt, cbtn, "Copier"); });
+      ptop.appendChild(cbtn);
+      pr.appendChild(ptop);
+      pr.appendChild(el("pre", null, s.prompt));
+      body.appendChild(pr);
+
+      var notes = el("div", "notes");
+      var ok = el("div", "note ok"); ok.appendChild(el("b", null, "C'est fini quand")); ok.appendChild(rich(el("span"), s.ok));
+      var trap = el("div", "note trap"); trap.appendChild(el("b", null, "Le piège")); trap.appendChild(rich(el("span"), s.trap));
+      notes.appendChild(ok); notes.appendChild(trap);
+      body.appendChild(notes);
+
+      var fin = el("button", "finish", done ? "Rouvrir l'étape" : "Marquer l'étape comme terminée");
+      fin.type = "button";
+      fin.addEventListener("click", function () {
+        s.tasks.forEach(function (t, i) {
+          if (done) delete state.checks[tid(s, i)]; else state.checks[tid(s, i)] = 1;
+        });
+        if (done) { state.open[s.id] = true; }
+        else {
+          state.open[s.id] = false;
+          var next = d.steps[firstOpenIndex(d.steps)];
+          if (next) state.open[next.id] = true;
+        }
+        save(); renderRoad(); renderMeter();
+      });
+      body.appendChild(fin);
+
+      panel.appendChild(body);
+      li.appendChild(panel);
+      road.appendChild(li);
+      elapsed += s.min;
+    });
+    $("end").hidden = cur !== -1;
+  }
+
+  function renderMeter() {
+    var d = DATA[state.level];
+    var total = 0, done = 0, left = 0, stepsDone = 0, all = 0;
+    d.steps.forEach(function (s) {
+      total += s.tasks.length; done += doneCount(s); all += s.min;
+      if (isDone(s)) stepsDone++; else left += s.min;
+    });
+    var pct = Math.round(done / total * 100);
+    $("m-steps").textContent = stepsDone + " / " + d.steps.length + " étapes · " + pct + " %";
+    $("m-left").textContent = left ? "reste " + fmtDur(left) : "terminé";
+    var fill = $("m-fill");
+    fill.style.width = pct + "%";
+    fill.className = "fill" + (pct === 100 ? " full" : "");
+    $("m-track").setAttribute("aria-valuenow", String(pct));
+    $("m-end").textContent = addMin(state.start, all) || "–";
+  }
+
+  function renderAll() { renderStatic(); renderRoad(); renderMeter(); }
+
+  function setLevel(l, fromHash) {
+    if (!known(l)) return;
+    state.level = l; state.open = {};
+    save(); renderAll();
+    if (!fromHash) { try { window.location.hash = l; } catch (e) {} }
+  }
+
+  // Événements
+  ["debutants", "avances"].forEach(function (l) {
+    $("btn-" + l).addEventListener("click", function () { setLevel(l); });
+  });
+  $("start-time").addEventListener("change", function (e) {
+    state.start = e.target.value || "13:30"; save(); renderRoad(); renderMeter();
+  });
+  $("btn-brief").addEventListener("click", function () {
+    copy(DATA[state.level].briefTitle + ". " + DATA[state.level].brief, $("btn-brief"), "Copier le sujet");
+  });
+  $("btn-projet").addEventListener("click", function () { setLevel("projet"); });
+  var allOpen = false;
+  $("btn-expand").addEventListener("click", function () {
+    allOpen = !allOpen;
+    DATA[state.level].steps.forEach(function (s) { state.open[s.id] = allOpen; });
+    $("btn-expand").textContent = allOpen ? "Tout replier" : "Tout déplier";
+    renderRoad();
+  });
+  var resetArmed = null;
+  $("btn-reset").addEventListener("click", function () {
+    var b = $("btn-reset");
+    if (!resetArmed) {
+      b.textContent = "Effacer ce parcours ?"; b.classList.add("danger");
+      resetArmed = setTimeout(function () { resetArmed = null; b.textContent = "Réinitialiser"; b.classList.remove("danger"); }, 4000);
+      return;
+    }
+    clearTimeout(resetArmed); resetArmed = null;
+    b.textContent = "Réinitialiser"; b.classList.remove("danger");
+    DATA[state.level].steps.forEach(function (s) {
+      s.tasks.forEach(function (t, i) { delete state.checks[tid(s, i)]; });
+    });
+    state.open = {};
+    save(); renderAll();
+  });
+  window.addEventListener("hashchange", function () {
+    var h = window.location.hash.replace("#", "");
+    if (known(h)) setLevel(h, true);
+  });
+
+  load();
+  var h0 = window.location.hash.replace("#", "");
+  if (known(h0)) state.level = h0;
+  renderAll();
+})();
+</script>
+</body>
+</html>
